@@ -1,6 +1,6 @@
 export const createPosts = async (post) => {
     const res = await fetch(
-        `${import.meta.env.VITE_BACKEND_URL}/posts`,
+        `${import.meta.env.VITE_BACKEND_URL}/api/v1/posts`,
         {
             method: 'POST',
             headers: {

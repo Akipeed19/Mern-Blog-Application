@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: mern-blog-backend
+    runtime: docker
+    rootDir: backend
+    region: singapore
+    plan: free
+    autoDeployTrigger: checksPass
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: DATABASE_URL
+        sync: false
+
+  - type: web
+    name: mern-blog-frontend
+    runtime: docker
+    rootDir: Frontend
+    region: singapore
+    plan: free
+    autoDeployTrigger: checksPass
+    healthCheckPath: /
+    envVars:
+      - key: VITE_BACKEND_URL
+        fromService:
+          type: web
+          name: mern-blog-backend
+          envVarKey: RENDER_EXTERNAL_URL

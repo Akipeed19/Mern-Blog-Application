@@ -6,8 +6,8 @@ try{
 await initDatabase()
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT)
-     console.info(`express server running on http://localhost:${PORT}`)
+app.listen(PORT, '0.0.0.0')
+     console.info(`express server running on port ${PORT}`)
 }
 catch(err) {
 console.error('error connecting to database:', err)

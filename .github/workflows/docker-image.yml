@@ -7,12 +7,20 @@ on:
     branches: [ "main" ]
 
 jobs:
-
   build:
-
     runs-on: ubuntu-latest
-
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - component: backend
+            context: backend
+          - component: frontend
+            context: Frontend
     steps:
-    - uses: actions/checkout@v4
-    - name: Build the Docker image
-      run: docker build . --file Dockerfile --tag my-image-name:$(date +%s)
+      - uses: actions/checkout@v7
+      - name: Build ${{ matrix.component }} image
+        env:
+          COMPONENT: ${{ matrix.component }}
+          CONTEXT: ${{ matrix.context }}
+        run: docker build "$CONTEXT" --file "$CONTEXT/Dockerfile" --tag "mern-blog-$COMPONENT:ci"
